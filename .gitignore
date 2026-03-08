@@ -1,0 +1,115 @@
+# ============================================================
+# .gitignore — Auditor Judicial IA
+# Excluye entornos virtuales, binarios, caché y versiones
+# obsoletas. El modelo GGUF se descarga en runtime.
+# ============================================================
+
+# --- Entorno virtual Python (virtualenv local) ---
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+venv/
+.venv/
+env/
+.env
+
+# --- Bytecode Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# --- Caché HuggingFace ---
+.cache/
+*.lock
+*.metadata
+
+# --- Modelo GGUF (demasiado grande para Git, se descarga en runtime) ---
+*.gguf
+models/*.gguf
+models/.cache/
+
+# --- Artefactos de datos binarios grandes (gestionar con Git LFS) ---
+*.bin
+*.safetensors
+data/corpus_legal.index
+data/fragmentos_legales.jsonl
+data/id_mapping.pkl
+src/data/corpus_rag/
+
+# --- Versiones obsoletas y archivos de desarrollo temporal ---
+*.old
+*_old.*
+* - copia.*
+*_backup.*
+app_auditoria_v7.py
+app_hf.py
+app_local.py
+motor_analisis_v9_old.py
+analizar_sentencia_local.py.old
+llm_interface.old.py
+Tesis_analisis_sentenciav7f_original*.ipynb
+
+# --- Scripts temporales de depuración y configuración local ---
+fix_rutas.py
+test_json.py
+test_local_v4.py
+setup_local.py
+upload_model_gguf.py
+upload_rag_data.py
+
+# --- Archivos de configuración redundantes ---
+packages.txt
+requirements_hf.txt
+
+# --- Logs y resultados de ejecuciones locales ---
+logs/
+*.log
+resultados/
+res_colab/
+res_hf/
+res_llm/
+res_local/
+
+# --- Reportes JSON de análisis individuales (ejecuciones locales) ---
+reporte_*.json
+resultado_*.json
+analisis_*.txt
+analisis_*.json
+
+# --- Sentencias PDF de prueba (datos procesales sensibles) ---
+*.pdf
+sentencias test/
+
+# --- Documento de tesis (privado) ---
+tt_analisis_positivista_DR.docx
+
+# --- Capturas y archivos de resultados HF ---
+cumplimiento_objetivos.png
+arbol.txt
+estructura.txt
+
+# --- Directorios de entorno Jupyter ---
+etc/
+share/
+exports/
+src/evaluaciones_hitl/
+src/exports/
+src/logs/
+src/models/
+
+# --- Variables de entorno ---
+.env
+.env.*
+
+# --- Sistemas operativos ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo

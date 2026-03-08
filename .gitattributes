@@ -1,0 +1,35 @@
+# ============================================================
+# .gitattributes — Git LFS para Auditor Judicial IA
+# Gestiona archivos binarios grandes con Large File Storage.
+# Configurar antes del primer commit: git lfs install
+# ============================================================
+
+# Modelos de lenguaje
+*.gguf filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+
+# Artefactos RAG
+*.index filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.faiss filter=lfs diff=lfs merge=lfs -text
+
+# Corpus fragmentado
+fragmentos_legales.jsonl filter=lfs diff=lfs merge=lfs -text
+
+# Notebooks (preservar salida JSON exacta)
+*.ipynb text eol=lf
+
+# Código fuente Python
+*.py text eol=lf
+
+# Documentación
+*.md text eol=lf
+*.txt text eol=lf
+
+# Docker
+Dockerfile text eol=lf
+
+# JSON y JSONL
+*.json text eol=lf
+*.jsonl text eol=lf
